@@ -2,7 +2,7 @@
 
 Name:           dconf
 Version:        0.28.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A configuration system
 
 License:        LGPLv2+ and GPLv2+ and GPLv3+
@@ -17,6 +17,7 @@ Patch4:         0003-Engine-add-g_debug-statements-in-state-changing-inte.patch
 Patch5:         0004-Engine-Add-locks-around-access-to-subscription-count.patch
 Patch6:         0005-Engine-Add-comprehensive-unit-tests-for-subscription.patch
 Patch7:         0001-Engine-Change-overflow-thresholds-in-subscription-co.patch
+Patch8:         dconf-0.28.0-permissions.patch
 
 BuildRequires:  glib2-devel >= %{glib2_version}
 BuildRequires:  gtk-doc
@@ -96,6 +97,10 @@ dconf update
 %{_datadir}/vala
 
 %changelog
+* Mon Nov 23 2020 Marek Kasik <mkasik@redhat.com> - 0.28.0-4
+- Restore permissions on updated database
+- Resolves: #1879722
+
 * Fri Jan 18 2019 Olivier Fourdan <ofourdan@redhat.com> - 0.28.0-3
 - Backport fix for emission of spurious changed signals
 - for all keys at once crashing gnome-shell
